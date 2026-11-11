@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="game-token" content="__TOKEN__"><title>BLUE MARBLE · 세계여행</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/events.css"><link rel="stylesheet" href="/fx.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="/">✦ <span>BLUE MARBLE<small>WORLD TOUR · 세계여행</small></span></a><div class="connection"><i></i><span id="status">여행을 시작하세요</span></div><div class="display-options"><button id="motion-toggle" class="quiet" aria-pressed="true">연출 · 화려</button><button id="sound-toggle" class="quiet" aria-pressed="false">소리 · 꺼짐</button></div><button id="leave" class="quiet" hidden>메인 메뉴</button></header>
+<main id="lobby" class="lobby">
+ <section class="hero"><div class="eyebrow">YOUR NEXT MOVE CHANGES EVERYTHING</div><h1>세계는 넓고,<br>기회는 <em>당신의 차례.</em></h1><p>도시를 사고, 랜드마크를 세우고, 세계 뉴스에 투자하세요.<br>친구와 같은 네트워크에서 떠나는 두 사람의 세계여행.</p><div class="hero-cards"><div>🇫🇷<strong>PARIS</strong><span>도시를 소유하세요</span><b>▰ ▰ ▰</b></div><div>🇯🇵<strong>TOKYO</strong><span>다음 기회를 잡으세요</span><b>▰ ▰ ▰</b></div></div></section>
+ <section class="lobby-panel"><div class="eyebrow">LET'S PLAY</div><h2>새로운 여행</h2><p class="muted">혼자 연습하거나, 친구와 함께 시작하세요.</p><button id="solo" class="primary large">혼자 테스트 <span>→</span></button><small class="hint">P1 · P2 직접 조작 / 무한 자금 / 치트 메뉴</small><div class="divider">친구와 LAN 플레이</div><label>게임 포트<input id="port" type="number" value="5000" min="1" max="65535"></label><button id="host" class="secondary">방 만들기 · 플레이어 1</button><label>호스트 IP<input id="address" placeholder="예: 192.168.0.10" autocomplete="off"></label><button id="join" class="secondary">참가하기 · 플레이어 2</button><p id="ips" class="hint"></p><p id="lobby-error" class="error" role="alert"></p></section>
+</main>
+<main id="game" class="game-layout" hidden>
+ <section class="table-area"><div class="table-heading"><div><span class="eyebrow">WORLD TOUR</span><h2>세계여행</h2></div><div class="round"><span id="turn-count">TURN 01</span><b id="turn-name">P1의 차례</b></div></div>
+ <div id="board-shell"><div id="board"></div><div id="tokens"></div><div id="board-center"><span class="eyebrow">BUILD YOUR WORLD</span><h1>BLUE<br><em>MARBLE</em></h1><p>도시의 주인이 되는 순간</p><div id="dice" class="dice"><span>⚀</span><span>⚀</span></div><div id="dice-total" aria-live="polite">두 주사위로 떠나는 여행</div><div class="news-clock"><i></i> 다음 뉴스 <strong id="countdown">—</strong></div><article id="news"><span class="eyebrow">WORLD NEWS</span><h3>세상이 움직이면, 기회도 움직입니다.</h3><p>주사위를 굴려 첫 여행을 시작하세요.</p></article><small id="fund"></small></div></div>
+ </section>
+ <aside class="sidebar"><section class="wallet"><span id="identity" class="eyebrow">MY PORTFOLIO</span><div id="money">300<small>만원</small></div><div id="player-status" class="muted"></div><div class="inventory"><span>통행권 <b id="passes">0</b></span><span>미사일 <b id="missiles">0</b></span></div></section>
+ <section class="controls"><div class="section-title">내 차례 <span id="phase"></span></div><button class="primary" data-action="roll">⚄ 주사위 굴리기</button><div class="button-pair"><button data-action="buy">땅 구매</button><button data-action="build">건설 / 증축</button></div><div class="button-pair" id="rent-actions" hidden><button data-action="use_pass">통행권 사용</button><button data-action="pay_rent">통행료 지불</button></div><button data-action="travel" id="travel" hidden>선택한 칸으로 여행</button><button class="secondary" data-action="end">턴 종료 →</button></section>
+ <section class="selected-card"><div class="section-title">선택한 도시 <span>BOARD</span></div><div id="selection"></div><button id="missile" data-action="missile" class="danger">선택한 국가에 미사일 발사</button></section>
+ <section><div class="section-title">주식 시장 <button id="stocks" class="text-button">그래프 보기 ↗</button></div><div id="stock-list"></div></section>
+ <section><button id="event-guide" class="event-guide">세계 뉴스 효과 안내 <span>＋</span></button></section>
+ <div class="footer-actions"><button id="logs">게임 로그</button><button id="cheats" hidden>치트 메뉴</button></div>
+ </aside>
+</main>
+<dialog id="modal"><header><h2 id="modal-title"></h2><button id="close-modal" aria-label="닫기">✕</button></header><div id="modal-content"></div></dialog>
+<div id="cinematic" hidden><div class="cinema-shade"></div><section id="focus-card"></section><div id="event-caption"></div><div id="probability"></div><div id="particles"></div><div id="event-subtitle"></div><button id="skip-effect">연출 건너뛰기 →</button></div><canvas id="fx-canvas" aria-hidden="true"></canvas><div id="fx-hud" aria-hidden="true"></div>
+<div id="toast" role="status" hidden></div><script src="/fx.js"></script><script src="/app.js"></script>
+</body></html>

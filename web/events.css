@@ -1,0 +1,10 @@
+.tile{padding-top:4px}
+.event-marker{position:absolute;right:3px;top:3px;z-index:4;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:11px;line-height:1;font-weight:900;background:#16292ddd;box-shadow:0 1px 5px #0005}
+.event-marker.good,.active-effect.good{color:#7ddb91}.event-marker.bad,.active-effect.bad{color:#ff756d}
+.event-marker.good{border:1px solid #62d987}.event-marker.bad{border:1px solid #ff756d}
+.tile-effects{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff14;display:grid;gap:7px}
+.tile-effects>strong{font-size:10px;color:var(--muted);letter-spacing:.6px}
+.active-effect{display:block;font-size:11px;line-height:1.5}.active-effect small{display:block;margin-left:18px;color:var(--muted)}
+.no-effect{color:#9caaa4;font-size:10px}.event-guide{width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;text-align:left;color:#dce6dc;font-size:12px}
+.event-guide span{color:var(--gold);font-size:18px}.selection-body{align-items:flex-start}.selection-body>div{min-width:0}
+.selection-body:has(.tile-effects){flex-wrap:wrap}.tile-effects{grid-column:1/-1;width:100%}

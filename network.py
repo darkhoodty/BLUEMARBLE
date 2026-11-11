@@ -129,3 +129,41 @@ class Session:
                     sock.close()
             if self.stop_event.is_set():
                 self._status('종료됨')
+
+
+class LocalSession:
+    """In-process session for manually controlling both players with infinite cash."""
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.game = Game()
+        for player in self.game.state['players']:
+            player['money'] = 999999
+        self.state = self.game.snapshot()
+        self.status, self.connected = '혼자 테스트 모드', True
+
+    def start(self):
+        pass
+
+    def close(self):
+        self.connected = False
+
+    def snapshot(self):
+        with self.lock:
+            return copy.deepcopy(self.state), self.status, self.connected
+
+    def refresh(self):
+        """Publish direct test-mode mutations to the UI and keep solo money unlimited."""
+        for player in self.game.state['players']:
+            player['money'] = 999999
+        with self.lock:
+            self.state = self.game.snapshot()
+
+    def action(self, action, target=None):
+        if not self.connected:
+            return
+        who = self.game.state['turn']
+        self.game.act(who, action, target)
+        for player in self.game.state['players']:
+            player['money'] = 999999
+        with self.lock:
+            self.state = self.game.snapshot()
