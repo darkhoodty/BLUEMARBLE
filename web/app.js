@@ -363,4 +363,8 @@ $('cheats').onclick=()=>{
   $('cheat-move').onclick=()=>cheat('move',{city:Number($('cheat-city').value)});
   $('cheat-items').onclick=()=>cheat('items');$('cheat-publish').onclick=()=>{const target=$('cheat-news').value||null;$('modal').close();cheat('news',{target});};$('auto-play').onchange=e=>auto=e.target.checked;
 };
-pollLoop();
+if(location.protocol==='file:'){
+  $('status').textContent='Python 서버가 필요합니다';
+  $('lobby-error').textContent='화면 파일을 직접 열었습니다. 이 폴더의 “블루마블 실행.bat”을 실행해 주세요.';
+  ['solo','host','join'].forEach(id=>$(id).disabled=true);
+}else pollLoop();
